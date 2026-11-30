@@ -50,7 +50,12 @@ known-first-party = ["claims_mcp", "fakes"]
 testpaths = ["tests"]
 # Put tests/ on the import path so tests can `import fakes...` (test doubles kept out of src/).
 pythonpath = ["tests"]
-addopts = "--cov --cov-report=term-missing"
+# -m "not live": the normal run (CI, hooks, coverage) never calls Claude. A later -m on the
+# command line wins, so `uv run pytest -m live --no-cov` runs only the live tests.
+addopts = "--cov --cov-report=term-missing -m \"not live\""
+markers = [
+    "live: real Claude calls (Foundry settings in .env); run with -m live --no-cov",
+]
 
 [tool.coverage.run]
 source = ["src/claims_mcp"]
@@ -60,6 +65,7 @@ branch = true
 omit = [
     "src/claims_mcp/host/agent/cli.py",
     "src/claims_mcp/host/agent/run_demo.py",
+    "src/claims_mcp/host/agent/run_request.py",
     "src/claims_mcp/host/llm/llm_smoke.py",
     "src/claims_mcp/host/gateways/smoke_client.py",
 ]

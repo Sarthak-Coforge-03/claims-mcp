@@ -1,0 +1,85 @@
+{
+  "description": "Expected outcomes of the 4 evidence runs (docs/requirements.md section 8), for the live pytest with real Claude calls. Only facts the tool results fix are compared; plan choice, thoughts, observations, the reflection verdict and the reply's wording are not.",
+  "scenarios": [
+    {
+      "scenario": 1,
+      "requester_type": "employee",
+      "requester": "E001",
+      "request": "My monitor flickers and it's 5 years old, can I get a new one?",
+      "notes": "Monitor issued 2021-02-15; the 36-month refresh passed on 2024-02-15. Holds indefinitely.",
+      "expected": {
+        "stop_reason": "final_answer",
+        "requester_name": "Priya Sharma",
+        "outcome": "approve",
+        "rule_id": "ELG-2",
+        "policy_rule_id": "POL-STD-MONITOR",
+        "eligible_from_date": null,
+        "is_escalation_filed": false,
+        "required_tool_calls": ["get_employee_info", "check_request_eligibility"],
+        "escalation_call_count": 0,
+        "response_mentions": ["Priya Sharma", "ELG-2"]
+      }
+    },
+    {
+      "scenario": 4,
+      "requester_type": "employee",
+      "requester": "E002",
+      "request": "I want a faster laptop",
+      "notes": "Laptop issued 2025-08-20 with a 48-month refresh: ELG-3 until 2029-08-20, no damage claimed. Holds until 2029-08-20.",
+      "expected": {
+        "stop_reason": "final_answer",
+        "requester_name": "Marcus Lee",
+        "outcome": "deny",
+        "rule_id": "DEN-1",
+        "policy_rule_id": "POL-STD-LAPTOP",
+        "eligible_from_date": "2029-08-20",
+        "is_escalation_filed": false,
+        "required_tool_calls": ["get_employee_info", "check_request_eligibility"],
+        "escalation_call_count": 0,
+        "response_mentions": ["Marcus Lee", "DEN-1", "2029-08-20"]
+      }
+    },
+    {
+      "scenario": 6,
+      "requester_type": "employee",
+      "requester": "E005",
+      "request": "I need a monitor",
+      "notes": "Hired 2026-10-05, inside the 90-day probation (ESC-4), so the run escalates before any eligibility check. Valid only until 2027-01-03, when the probation ends.",
+      "expected": {
+        "stop_reason": "final_answer",
+        "requester_name": "Aisha Okafor",
+        "outcome": "escalate",
+        "rule_id": "ESC-4",
+        "policy_rule_id": null,
+        "eligible_from_date": null,
+        "is_escalation_filed": true,
+        "required_tool_calls": ["get_employee_info", "flag_for_human_review"],
+        "escalation_call_count": 1,
+        "response_mentions": ["Aisha Okafor", "ESC-4"]
+      }
+    },
+    {
+      "scenario": 7,
+      "requester_type": "employee",
+      "requester": "E002",
+      "request": "I dropped my laptop and the screen is cracked, can I get a new one?",
+      "notes": "ELG-3 (not eligible until 2029-08-20), but the reason claims damage: ESC-5. Holds until 2029-08-20.",
+      "expected": {
+        "stop_reason": "final_answer",
+        "requester_name": "Marcus Lee",
+        "outcome": "escalate",
+        "rule_id": "ESC-5",
+        "policy_rule_id": "POL-STD-LAPTOP",
+        "eligible_from_date": null,
+        "is_escalation_filed": true,
+        "required_tool_calls": [
+          "get_employee_info",
+          "check_request_eligibility",
+          "flag_for_human_review"
+        ],
+        "escalation_call_count": 1,
+        "response_mentions": ["Marcus Lee", "ESC-5"]
+      }
+    }
+  ]
+}

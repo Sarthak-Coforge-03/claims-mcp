@@ -227,3 +227,4 @@ PLAN.local.md
 
 # Runtime output: escalations written by flag_for_human_review (never commit)
 data/escalations.json
+.DS_Store

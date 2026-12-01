@@ -52,7 +52,7 @@ testpaths = ["tests"]
 pythonpath = ["tests"]
 # `uv run pytest` runs everything, live tests included (real Claude; skipped without the Foundry
 # settings). `-m "not live"` leaves them out: the hooks and CI always pass it.
-addopts = "--cov --cov-report=term-missing"
+# Coverage is off by default; `--cov` turns it on (CI does), with the settings below.
 markers = [
     "live: real Claude calls (Foundry settings in .env); leave out with -m \"not live\"",
 ]
@@ -73,4 +73,4 @@ omit = [
 [tool.coverage.report]
 show_missing = true
 skip_covered = false
-fail_under = 80   # turn on once the four tools and their tests exist
+fail_under = 80   # checked only when coverage runs (--cov), e.g. in CI

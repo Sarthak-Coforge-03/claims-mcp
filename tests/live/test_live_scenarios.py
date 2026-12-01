@@ -7,7 +7,7 @@ expected_outcomes.json by exact equality or substring only (no LLM judging).
 E005 in tests/live/data/employees.json is on probation until 2027-01-03 (scenario 6).
 
 Marked live: `uv run pytest` runs them with everything else; -m "not live" leaves them out
-(the hooks and CI do), and -m live --no-cov runs only these.
+(the hooks and CI do), and -m live runs only these.
 """
 
 import json

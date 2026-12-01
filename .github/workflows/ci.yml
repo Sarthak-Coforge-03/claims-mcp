@@ -34,7 +34,7 @@ jobs:
       - name: Ruff format check
         run: docker compose run --rm dev uv run ruff format --check .
 
-      # Unit tests with coverage (coverage settings come from pyproject.toml). -m "not live":
-      # CI has no Foundry key, and the live tests would call real Claude.
+      # Unit tests with coverage: --cov turns it on (off by default) and enforces the 80% floor
+      # from pyproject.toml. -m "not live": CI has no Foundry key, and live tests call real Claude.
       - name: Run tests
-        run: docker compose run --rm dev uv run pytest -m "not live"
+        run: docker compose run --rm dev uv run pytest -m "not live" --cov --cov-report=term-missing

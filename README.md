@@ -26,9 +26,10 @@ The CLI asks whether you are an employee or a contractor, then your employee ID 
 | Start / stop the server alone | `docker compose up -d --build --wait mcp_server` / `docker compose down` |
 | All tests, live included | `docker compose run --rm dev uv run pytest` |
 | All tests except live (no Claude calls; what CI and the hooks run) | `docker compose run --rm dev uv run pytest -m "not live"` |
-| Only the live tests | `docker compose run --rm dev uv run pytest -m live --no-cov` |
-| One test (`--no-cov` skips the 80% floor) | `docker compose run --rm dev uv run pytest --no-cov tests/path/test_file.py::test_name` |
-| HTML coverage report | `docker compose run --rm dev uv run pytest --cov-report=html`, then open `htmlcov/index.html` |
+| Only the live tests | `docker compose run --rm dev uv run pytest -m live` |
+| One test | `docker compose run --rm dev uv run pytest tests/path/test_file.py::test_name` |
+| Coverage report, as CI runs it (80% floor) | `docker compose run --rm dev uv run pytest -m "not live" --cov --cov-report=term-missing` |
+| HTML coverage report | `docker compose run --rm dev uv run pytest -m "not live" --cov --cov-report=html`, then open `htmlcov/index.html` |
 | Lint + fix / format | `docker compose run --rm dev uv run ruff check --fix .` / `docker compose run --rm dev uv run ruff format .` |
 | Shell in the container | `docker compose run --rm dev bash` |
 | Smoke client (server running) | `docker compose run --rm dev uv run python -m claims_mcp.host.gateways.smoke_client` |
@@ -83,9 +84,9 @@ Paths are relative to the working directory: the repo root on the host, `/app` i
 
 ## Tests and CI
 
-- Tests live in `tests/`, mirroring `src/`, and follow TDD. Coverage (line and branch) prints on every run and must stay at 80% or more.
+- Tests live in `tests/`, mirroring `src/`, and follow TDD. Coverage (line and branch) is off by default; `--cov` turns it on, and then it must stay at 80% or more.
 - **Live tests** (`tests/live/`) run the 4 evidence scenarios through the real agent with real Claude, about a minute, over their own data in `tests/live/data/`, and compare each decision with `tests/live/expected_outcomes.json` by exact values only. They run by default, are skipped without the Foundry settings, and are left out with `-m "not live"`.
-- **CI** ([`ci.yml`](.github/workflows/ci.yml), on pull requests) builds the image and runs ruff and `pytest -m "not live"` in it. [`claude-review.yml`](.github/workflows/claude-review.yml) has Claude review each PR; it needs the Claude GitHub App and an `ANTHROPIC_API_KEY` repository secret (`/install-github-app` in Claude Code sets up both).
+- **CI** ([`ci.yml`](.github/workflows/ci.yml), on pull requests) builds the image and runs ruff and `pytest -m "not live" --cov` in it, so the coverage floor is enforced there. [`claude-review.yml`](.github/workflows/claude-review.yml) has Claude review each PR; it needs the Claude GitHub App and an `ANTHROPIC_API_KEY` repository secret (`/install-github-app` in Claude Code sets up both).
 
 **Without Docker:** `uv sync`, then the same commands without `docker compose run --rm dev`; run the server with `uv run python -m claims_mcp.mcp_server.server` and the CLI with `uv run claims-mcp` in a second terminal.
 

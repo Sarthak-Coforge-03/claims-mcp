@@ -33,7 +33,7 @@ The CLI asks whether you are an employee or a contractor, then your employee ID 
 | Smoke client (server running) | `docker compose run --rm dev uv run python -m claims_mcp.host.gateways.smoke_client` |
 | One request, no prompts (server running) | `uv run python -m claims_mcp.host.agent.run_demo` (scenario 1), or `... run_demo employee E004 "three monitors"`, `... run_demo contractor "Alex Doe" "a laptop"` |
 | Check the LLM wiring | `uv run python -m claims_mcp.host.llm.llm_smoke` |
-| All tests without the live ones (no Claude calls; what CI and the hooks run) | `uv run pytest -m "not live"` |
+| All tests without the live ones (no Claude calls; what CI and the hooks run) | `docker compose run --rm dev uv run pytest -m "not live"` |
 | Only the live scenario tests (real Claude, no server needed) | `uv run pytest -m live --no-cov` |
 
 To inspect the server by hand: `npx @modelcontextprotocol/inspector`, transport **Streamable HTTP**, URL `http://localhost:8000/mcp`.

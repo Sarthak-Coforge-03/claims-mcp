@@ -23,7 +23,7 @@ An internal **IT equipment request handler**: an MCP server over mock employee/p
 - Docker: `docker compose build` (again after dep changes) · whole app (server + CLI): `docker compose run --build --rm cli` (only `dev` mounts the repo; `mcp_server`/`cli` run the image's code, so `--build` after edits) · server data lives in the `claims_data` volume (reset: `docker compose down -v`) · tests: `docker compose run --rm dev uv run pytest` · shell: `docker compose run --rm dev bash`
 - Sync env: `uv sync` · Add dep on host: `uv add <pkg>` (dev: `uv add --dev <pkg>`), then rebuild
 - Run entry point: `uv run claims-mcp` opens the interactive CLI (`claims_mcp.host.agent.cli:main`; server must be running)
-- Tests (`tests/`): `uv run pytest` · single: `uv run pytest path/to/test_file.py::test_name` · live (real Claude, the 4 evidence scenarios vs `tests/live/expected_outcomes.json`, deselected by default; in-process server over `tests/live/data/`, E005's probation there ends 2027-01-03): `uv run pytest -m live --no-cov`
+- Tests (`tests/`): `uv run pytest` · single: `uv run pytest path/to/test_file.py::test_name` · live (real Claude, the 4 evidence scenarios vs `tests/live/expected_outcomes.json`, in-process server over `tests/live/data/`, E005's probation there ends 2027-01-03) run with `uv run pytest` by default; `-m "not live"` leaves them out (the hooks and CI pass it; use it too when you don't want Claude calls), `-m live --no-cov` runs only them
 - Coverage (pytest-cov, branch) prints on every run; HTML report: `uv run pytest --cov-report=html` → `htmlcov/`
 - Lint/format (ruff, config in `pyproject.toml`): `uv run ruff check --fix . && uv run ruff format .`
 

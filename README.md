@@ -24,7 +24,7 @@ The CLI asks whether you are an employee or a contractor, then your employee ID 
 | Task | Command |
 |------|---------|
 | Run the app | `docker compose run --build --rm cli` |
-| Run all tests | `docker compose run --rm dev uv run pytest` |
+| Run all tests, live included (real Claude when `.env` has the Foundry settings) | `docker compose run --rm dev uv run pytest` |
 | Run one test (`--no-cov` skips the 80% floor) | `docker compose run --rm dev uv run pytest --no-cov tests/host/agent/test_build_state.py::test_build_state_employee_requester_is_the_employee_id` |
 | HTML coverage report | `docker compose run --rm dev uv run pytest --cov-report=html`, then open `htmlcov/index.html` |
 | Lint + auto-fix / format | `docker compose run --rm dev uv run ruff check --fix .` / `... ruff format .` |
@@ -33,7 +33,8 @@ The CLI asks whether you are an employee or a contractor, then your employee ID 
 | Smoke client (server running) | `docker compose run --rm dev uv run python -m claims_mcp.host.gateways.smoke_client` |
 | One request, no prompts (server running) | `uv run python -m claims_mcp.host.agent.run_demo` (scenario 1), or `... run_demo employee E004 "three monitors"`, `... run_demo contractor "Alex Doe" "a laptop"` |
 | Check the LLM wiring | `uv run python -m claims_mcp.host.llm.llm_smoke` |
-| Live scenario tests (real Claude, no server needed; skipped by the normal run) | `uv run pytest -m live --no-cov` |
+| All tests without the live ones (no Claude calls; what CI and the hooks run) | `uv run pytest -m "not live"` |
+| Only the live scenario tests (real Claude, no server needed) | `uv run pytest -m live --no-cov` |
 
 To inspect the server by hand: `npx @modelcontextprotocol/inspector`, transport **Streamable HTTP**, URL `http://localhost:8000/mcp`.
 
@@ -96,7 +97,7 @@ uv run claims-mcp                                # terminal 2: the CLI
 
 ## Tests and continuous integration
 
-Tests live in `tests/`, mirroring `src/`, and follow TDD. Coverage (line and branch) prints on every run and must stay at 80% or more (`pyproject.toml`). The live tests in `tests/live/` call real Claude, so the normal run deselects them; they compare each scenario's decision with `tests/live/expected_outcomes.json` by exact values only. Both workflows run only on pull requests:
+Tests live in `tests/`, mirroring `src/`, and follow TDD. Coverage (line and branch) prints on every run and must stay at 80% or more (`pyproject.toml`). `uv run pytest` also runs the live tests in `tests/live/`: the 4 evidence scenarios through the real agent with real Claude (about a minute; skipped without the Foundry settings), each compared with `tests/live/expected_outcomes.json` by exact values only. Add `-m "not live"` to leave them out; the hooks and CI always do. Both workflows run only on pull requests:
 
 | Workflow | What it does |
 |----------|--------------|
@@ -117,7 +118,7 @@ src/claims_mcp/
 data/               seed data (employees.json, policies.json)
 docs/               requirements and policy rules
 tests/              unit tests mirroring src/; test doubles in tests/fakes/; live/ runs the 4
-                    evidence scenarios with real Claude (own data in live/data/, -m live only)
+                    evidence scenarios with real Claude (own data in live/data/; -m "not live" skips)
 Dockerfile          image (base → dev)
 compose.yaml        dev, mcp_server and cli services
 .github/workflows/  CI and Claude PR review

@@ -17,7 +17,8 @@ if ! docker info >/dev/null 2>&1; then
   exit 2
 fi
 
-if ! test_output=$(docker compose run --rm dev uv run pytest -q 2>&1); then
+# -m "not live": never call real Claude after every edit (the live tests take about a minute).
+if ! test_output=$(docker compose run --rm dev uv run pytest -q -m "not live" 2>&1); then
   echo "[docker] Tests failed in container after editing $edited_file:" >&2
   echo "$test_output" | tail -n 40 >&2
   exit 2

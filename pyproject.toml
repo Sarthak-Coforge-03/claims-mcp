@@ -50,11 +50,11 @@ known-first-party = ["claims_mcp", "fakes"]
 testpaths = ["tests"]
 # Put tests/ on the import path so tests can `import fakes...` (test doubles kept out of src/).
 pythonpath = ["tests"]
-# -m "not live": the normal run (CI, hooks, coverage) never calls Claude. A later -m on the
-# command line wins, so `uv run pytest -m live --no-cov` runs only the live tests.
-addopts = "--cov --cov-report=term-missing -m \"not live\""
+# `uv run pytest` runs everything, live tests included (real Claude; skipped without the Foundry
+# settings). `-m "not live"` leaves them out: the hooks and CI always pass it.
+addopts = "--cov --cov-report=term-missing"
 markers = [
-    "live: real Claude calls (Foundry settings in .env); run with -m live --no-cov",
+    "live: real Claude calls (Foundry settings in .env); leave out with -m \"not live\"",
 ]
 
 [tool.coverage.run]

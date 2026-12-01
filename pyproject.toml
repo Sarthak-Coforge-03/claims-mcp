@@ -50,7 +50,12 @@ known-first-party = ["claims_mcp", "fakes"]
 testpaths = ["tests"]
 # Put tests/ on the import path so tests can `import fakes...` (test doubles kept out of src/).
 pythonpath = ["tests"]
-addopts = "--cov --cov-report=term-missing"
+# `uv run pytest` runs everything, live tests included (real Claude; skipped without the Foundry
+# settings). `-m "not live"` leaves them out: the hooks and CI always pass it.
+# Coverage is off by default; `--cov` turns it on (CI does), with the settings below.
+markers = [
+    "live: real Claude calls (Foundry settings in .env); leave out with -m \"not live\"",
+]
 
 [tool.coverage.run]
 source = ["src/claims_mcp"]
@@ -60,6 +65,7 @@ branch = true
 omit = [
     "src/claims_mcp/host/agent/cli.py",
     "src/claims_mcp/host/agent/run_demo.py",
+    "src/claims_mcp/host/agent/run_request.py",
     "src/claims_mcp/host/llm/llm_smoke.py",
     "src/claims_mcp/host/gateways/smoke_client.py",
 ]
@@ -67,4 +73,4 @@ omit = [
 [tool.coverage.report]
 show_missing = true
 skip_covered = false
-fail_under = 80   # turn on once the four tools and their tests exist
+fail_under = 80   # checked only when coverage runs (--cov), e.g. in CI

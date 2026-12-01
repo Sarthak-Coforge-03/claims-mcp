@@ -14,8 +14,9 @@ class RequestDecision(BaseModel):
 
     outcome: RequestOutcome = Field(description="approve, deny or escalate.")
     rule_id: str = Field(
-        description='The one rule that decided the request, e.g. "ELG-2", "DEN-1" or "ESC-4", '
-        "copied from a tool result or the escalation reason."
+        description="The decision rule, not the eligibility rule: ELG-1 or ELG-2 to approve; "
+        "DEN-1 (check_request_eligibility returned ELG-3) or DEN-2 to deny; the ESC rule from "
+        "the escalation reason to escalate. Never ELG-3."
     )
     policy_rule_id: str | None = Field(
         description="The policy_rule_id from check_request_eligibility, e.g. POL-STD-MONITOR, "

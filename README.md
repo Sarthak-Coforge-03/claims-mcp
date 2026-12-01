@@ -43,7 +43,7 @@ The host agent (`src/claims_mcp/host/`) keeps one shared `AgentState`; each phas
 
 - **Plan** (once): SELECT picks the server's scenario template (MCP prompt) that fits the request; with no fit, WRITE drafts a plan from the tool descriptions.
 - **ReAct loop**: THINK chooses the next action or finishes with a decision (it is the only phase that routes), ACT makes that one tool call, OBSERVE states what the result establishes. It stops when THINK finishes or after `CLAIMS_MCP_MAX_REACT_STEPS` cycles.
-- **Reflection** (once): two code checks, then CRITIQUE compares the draft with every tool result; REVISE runs only if the critique fails. Its result is final.
+- **Reflection** (once): three code checks (a known rule ID, an escalation that was really filed, a reply that names the requester), then CRITIQUE compares the draft with every tool result; REVISE runs only if the critique fails. Its result is final.
 
 Rule IDs (POL / ELG / ESC / DEN) and the acceptance scenarios are in [`docs/requirements.md`](docs/requirements.md).
 
@@ -96,7 +96,7 @@ uv run claims-mcp                                # terminal 2: the CLI
 
 ## Tests and continuous integration
 
-Tests live in `tests/`, mirroring `src/`, and follow TDD. Coverage (line and branch) prints on every run and must stay at 80% or more (`pyproject.toml`). Both workflows run only on pull requests:
+Tests live in `tests/`, mirroring `src/`, and follow TDD. Coverage (line and branch) prints on every run and must stay at 80% or more (`pyproject.toml`). The live tests in `tests/live/` call real Claude, so the normal run deselects them; they compare each scenario's decision with `tests/live/expected_outcomes.json` by exact values only. Both workflows run only on pull requests:
 
 | Workflow | What it does |
 |----------|--------------|
@@ -112,11 +112,12 @@ src/claims_mcp/
   settings.py       configuration from CLAIMS_MCP_* environment variables
   backend/          business domain, no MCP: models/, repositories/ (base/ + json/), services/
   mcp_server/       MCP server exposing backend services as tools and prompts
-  host/             the agent: agent/ (cli, run_agent, run_demo, trace printer), llm/, gateways/,
+  host/             the agent: agent/ (cli, run_request, run_agent, run_demo, trace printer), llm/, gateways/,
                     state/, plan/, react/, reflect/; reaches the backend only through MCP
 data/               seed data (employees.json, policies.json)
 docs/               requirements and policy rules
-tests/              unit tests mirroring src/; test doubles in tests/fakes/
+tests/              unit tests mirroring src/; test doubles in tests/fakes/; live/ runs the 4
+                    evidence scenarios with real Claude (own data in live/data/, -m live only)
 Dockerfile          image (base → dev)
 compose.yaml        dev, mcp_server and cli services
 .github/workflows/  CI and Claude PR review

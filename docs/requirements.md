@@ -12,6 +12,8 @@ replacement?"). An AI agent investigates each request through MCP tools and reac
 - **Deny**: the request clearly falls outside policy, with no grounds for an exception.
 - **Escalate**: the request is ambiguous or needs human judgement. The agent flags it for a human
   reviewer instead of guessing.
+- **Clarify**: the message isn't an equipment request at all (e.g. "hi"). The agent explains what it
+  handles and asks which item is needed, with no tools and no escalation (OUT-1, section 6.5).
 
 Out of scope: ordering, stock levels, delivery and device models. The agent decides eligibility only.
 
@@ -78,7 +80,7 @@ The agent checks these **in order** and stops at the first match.
 
 | Rule | Trigger | Why a human decides |
 |---|---|---|
-| ESC-1 | the employee ID is unknown, or the request names no item | the request can't be verified |
+| ESC-1 | the employee ID is unknown, or an equipment request names no item | the request can't be verified |
 | ESC-2 | the item is not in the catalog (e.g. "standing desk") | there's no policy to apply |
 | ESC-3 | the employee's role is `contractor` | equipment goes through the contracting agency |
 | ESC-4 | the employee was hired **less than 90 days** before today | probation period; the manager's sign-off is needed |
@@ -107,6 +109,12 @@ The agent's drafted response may only state facts returned by the tools: role, h
 limits and rule IDs. It must **not** promise delivery dates, device models, costs, or exceptions that
 haven't been approved. Before finalizing, the agent reflects on its draft. Any claim it can't trace
 to a tool result is removed or rewritten.
+
+### 6.5 Not a request (`OUT`)
+
+| Rule | Condition | The response must include |
+|---|---|---|
+| OUT-1 | the message is not about IT equipment at all (a greeting, small talk, an unrelated question); checked before every other rule, and when unsure the message is treated as a request | what the assistant handles (new items, replacements, exceptions) and a question asking which item is needed and why; no tool calls, no escalation |
 
 ## 7. Tool contracts
 

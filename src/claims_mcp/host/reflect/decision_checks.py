@@ -8,7 +8,7 @@ from claims_mcp.host.state.agent_state import AgentState
 from claims_mcp.host.state.enums import RequestOutcome
 
 ESCALATION_TOOL_NAME = "flag_for_human_review"
-# Mirrors the rule tables in docs/requirements.md (sections 5 and 6).
+# Mirrors the rule tables in docs/requirements.md (sections 5 and 6, plus OUT-1 in 6.5).
 KNOWN_RULE_IDS = {
     "ELG-1",
     "ELG-2",
@@ -22,6 +22,7 @@ KNOWN_RULE_IDS = {
     "ESC-5",
     "ESC-6",
     "ESC-7",
+    "OUT-1",
 }
 
 

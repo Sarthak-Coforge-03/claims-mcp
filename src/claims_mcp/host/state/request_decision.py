@@ -12,11 +12,13 @@ class RequestDecision(BaseModel):
     These are THINK's claims; reflection checks them against the tool results in the steps.
     """
 
-    outcome: RequestOutcome = Field(description="approve, deny or escalate.")
+    outcome: RequestOutcome = Field(
+        description="approve, deny, escalate, or clarify (the message is not an equipment request)."
+    )
     rule_id: str = Field(
         description="The decision rule, not the eligibility rule: ELG-1 or ELG-2 to approve; "
         "DEN-1 (check_request_eligibility returned ELG-3) or DEN-2 to deny; the ESC rule from "
-        "the escalation reason to escalate. Never ELG-3."
+        "the escalation reason to escalate; OUT-1 to clarify. Never ELG-3."
     )
     policy_rule_id: str | None = Field(
         description="The policy_rule_id from check_request_eligibility, e.g. POL-STD-MONITOR, "

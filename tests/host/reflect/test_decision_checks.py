@@ -75,6 +75,15 @@ def test_escalate_under_known_rule_with_filed_escalation_has_no_issues():
     assert decision_issues == []
 
 
+def test_clarify_under_out_1_without_tool_calls_has_no_issues():
+    """A non-request ("hi") answered with clarify under OUT-1 and no tool calls: no issues."""
+    state = build_state([], RequestOutcome.CLARIFY, "OUT-1")
+
+    decision_issues = find_decision_issues(state)
+
+    assert decision_issues == []
+
+
 def test_unknown_rule_id_is_an_issue():
     """A rule_id that is no rule in the requirements, e.g. "Unclear request", is reported."""
     state = build_state([build_escalation_step()], RequestOutcome.ESCALATE, "Unclear request")

@@ -18,8 +18,8 @@ weren't approved, and for an escalation anything beyond the pending_review statu
 escalation_id (who decides, follow-ups, contact, timelines, likely outcomes).
 - Does it match the tool calls that were made and what they returned? Every call the decision \
 depends on must have been made and succeeded (check_request_eligibility for an approve or \
-deny, flag_for_human_review for an escalation), and the outcome, rule_id, IDs and dates must \
-agree with those results.
+deny, flag_for_human_review for an escalation; a clarify under OUT-1 needs none), and the \
+outcome, rule_id, IDs and dates must agree with those results.
 
 The code-check issues are certain: include them. List each problem you find, naming the tool \
 result it conflicts with. Do not rewrite the draft."""

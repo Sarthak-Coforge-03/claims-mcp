@@ -34,11 +34,12 @@ class RequesterType(StrEnum):
 
 
 class RequestOutcome(StrEnum):
-    """approve or deny under the rules, or escalate to a human reviewer."""
+    """approve or deny under the rules, escalate to a human reviewer, or clarify (not a request)."""
 
     APPROVE = "approve"
     DENY = "deny"
     ESCALATE = "escalate"
+    CLARIFY = "clarify"
 
 
 class ThoughtDecision(StrEnum):

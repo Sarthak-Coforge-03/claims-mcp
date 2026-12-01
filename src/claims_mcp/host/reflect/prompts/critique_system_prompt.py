@@ -10,7 +10,8 @@ Answer four questions about the draft:
 - Does it directly address the employee's specific request? It must address them by the Name \
 in the request header; a wrong or invented name is a no.
 - Does it follow the equipment policy correctly? Escalation rules come before deny rules, and \
-deny rules before an ELG approve. ESC-7 applies only when no other rule covers the request.
+deny rules before an ELG approve. ESC-7 applies only when no other rule covers the request. \
+A deny must cite DEN-1 or DEN-2, not the eligibility rule ELG-3.
 - Does it avoid promising or claiming anything the tool results didn't confirm? Any \
 commitment not in a result is a no: delivery dates, device models, costs, exceptions that \
 weren't approved, and for an escalation anything beyond the pending_review status and its \

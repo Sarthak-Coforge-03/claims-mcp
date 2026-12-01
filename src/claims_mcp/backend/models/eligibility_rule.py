@@ -4,7 +4,10 @@ from enum import StrEnum
 
 
 class EligibilityRule(StrEnum):
-    """Which rule decided an eligibility check; the agent cites this ID in its decision."""
+    """Which rule decided an eligibility check; the agent's decision cites the matching rule.
+
+    ELG-1 and ELG-2 are cited as they are; ELG-3 means a DEN-1 deny (requirements section 6.2).
+    """
 
     ELG_1 = "ELG-1"  # holds fewer than the max → eligible (new allocation)
     ELG_2 = "ELG-2"  # at the max, newest unit old enough → eligible (replacement)
